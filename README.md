@@ -18,13 +18,13 @@ A Terraform module for managing [Amazon Route 53](https://docs.aws.amazon.com/Ro
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
 
 ---
 
@@ -39,7 +39,7 @@ Create a public hosted zone and read back its delegation name servers:
 
 ```hcl
 module "route53_zone" {
-  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v2.0"
 
   zone_create = true
   zone_name   = "example.com"
@@ -52,7 +52,7 @@ Create an `A` record with two values in a hosted zone that is managed elsewhere:
 
 ```hcl
 module "route53_record" {
-  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v2.0"
 
   record_create = true
   zone_id       = "Z123456789ABCDEF"
@@ -70,7 +70,7 @@ Point an apex record at an Application Load Balancer. Setting `alias_target_doma
 
 ```hcl
 module "route53_alias" {
-  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v2.0"
 
   record_create = true
   zone_id       = "Z123456789ABCDEF"
@@ -90,7 +90,7 @@ Create a hosted zone and immediately add a `CNAME` record to it. The record pick
 
 ```hcl
 module "route53_zone_with_record" {
-  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-route53.git?ref=v2.0"
 
   zone_create = true
   zone_name   = "example.com"
