@@ -11,8 +11,8 @@ resource "aws_route53_record" "vss" {
   # Link to the zone created above OR the one passed in via variable
   zone_id = var.zone_create ? aws_route53_zone.vss[0].zone_id : var.zone_id
 
-  name    = var.name
-  type    = var.type
+  name = var.name
+  type = var.type
 
   # TTL and Records are only used for non-alias records
   ttl     = var.alias_target_domain == null ? var.ttl : null
